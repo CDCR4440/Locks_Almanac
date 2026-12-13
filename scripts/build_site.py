@@ -43,6 +43,14 @@ PROFILE_POSTS_URL = (
 SUBSCRIBE_EMBED_URL = "https://coloforniadreaming.substack.com/embed"
 PUBLICATION_URL = "https://coloforniadreaming.substack.com"
 DEFAULT_TITLE = "Colofornia Dreaming"
+PAGE_URL = "https://cdcr4440.github.io/Locks_Almanac/"
+PAGE_TITLE = "Lock's Almanac — Latest essays from Colofornia Dreaming"
+PAGE_DESCRIPTION = (
+    "Lock's Almanac: latest Colofornia Dreaming essays on the Republic, "
+    "the Constitution, and the right to keep and bear arms, with a Substack subscribe form."
+)
+# Wiki share card (1200x630), already published at coloforniadreaming.info.
+SHARE_IMAGE_URL = "https://coloforniadreaming.info/assets/images/social-card.png"
 MAX_POSTS = 10
 # Substack sits behind Cloudflare. A browser User-Agent is still a direct fetch.
 # GitHub-hosted runners often also need a browser TLS fingerprint (curl_cffi).
@@ -681,9 +689,24 @@ def render_page(feed: Feed, generated_at: datetime, source_url: str = FEED_URL) 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{html.escape(title)} — Latest posts</title>
-  <meta name="description" content="Latest posts from {html.escape(title)}, plus the Substack subscribe form.">
+  <title>{html.escape(PAGE_TITLE)}</title>
+  <meta name="description" content="{html.escape(PAGE_DESCRIPTION, quote=True)}">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="{PAGE_URL}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Colofornia Dreaming">
+  <meta property="og:title" content="{html.escape(PAGE_TITLE, quote=True)}">
+  <meta property="og:description" content="{html.escape(PAGE_DESCRIPTION, quote=True)}">
+  <meta property="og:url" content="{PAGE_URL}">
+  <meta property="og:image" content="{SHARE_IMAGE_URL}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@CDCR4440">
+  <meta name="twitter:title" content="{html.escape(PAGE_TITLE, quote=True)}">
+  <meta name="twitter:description" content="{html.escape(PAGE_DESCRIPTION, quote=True)}">
+  <meta name="twitter:image" content="{SHARE_IMAGE_URL}">
   <!-- Generated from {html.escape(source_url)}. {html.escape(stamp)}. Do not edit by hand. -->
   <style>
     :root {{
